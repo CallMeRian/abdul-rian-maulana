@@ -1,0 +1,59 @@
+<?php $this->load->view('admin/layout/header'); ?>
+<?php $this->load->view('admin/layout/sidebar'); ?>
+<!-- Main Content -->
+<main class="main-content">
+  <?php $this->load->view('admin/layout/topbar'); ?>
+
+
+  <!-- Content Area -->
+  <div class="content-area">
+    <!-- Page Header dengan Tombol Aksi -->
+    <div class="page-header with-actions">
+      <div>
+        <h1> Mengelola Data Alat</h1>
+        <p>Edit kategori alat</p>
+      </div>
+    </div>
+    <div class="form-card">
+      <div class="form-title">Edit Pengguna</div>
+
+      <!-- Avatar Preview -->
+      <div class="avatar-wrapper">
+        <img src="<?= base_url('assets/img/users/' . ($user->foto ?: 'default.png')) ?>" id="avatarPreview" alt="Avatar" class="avatar-img">
+      </div>
+
+      <!-- Upload Foto -->
+      <div class="form-group">
+        <label>Ganti Foto (opsional)</label>
+        <input type="file"
+          name="foto"
+          id="avatarInput"
+          accept="image/*">
+      </div>
+
+      <form method="post" action="<?= base_url('pengguna/update/' . $user->id) ?>">
+        <input type="text" name="nama" value="<?= $user->nama ?>" required>
+        <input type="text" name="username" value="<?= $user->username ?>" required>
+
+        <input type="password" name="password" placeholder="Password baru (opsional)">
+
+        <select name="role">
+          <option value="admin" <?= $user->role == 'admin' ? 'selected' : '' ?>>Admin</option>
+          <option value="petugas" <?= $user->role == 'petugas' ? 'selected' : '' ?>>Petugas</option>
+          <option value="user" <?= $user->role == 'user' ? 'selected' : '' ?>>User</option>
+
+        </select>
+
+        <button type="submit">Update</button>
+      </form>
+
+    </div>
+
+
+
+  </div>
+
+</main>
+<!-- footer -->
+<!-- script -->
+<?php $this->load->view('admin/layout/footer'); ?>

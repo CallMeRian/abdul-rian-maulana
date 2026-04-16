@@ -1,0 +1,72 @@
+<?php $this->load->view('admin/layout/header'); ?>
+<?php $this->load->view('admin/layout/sidebar'); ?>
+
+<main class="main-content">
+  <?php $this->load->view('admin/layout/topbar'); ?>
+
+  <div class="content-area">
+
+    <!-- PAGE HEADER -->
+    <div class="page-header with-actions">
+      <div>
+        <h1>Riwayat Saya</h1>
+        <p>Data</p>
+      </div>
+
+    </div>
+
+    <!-- TABEL PEMINJAMAN USER -->
+    <div class="card table-card">
+      <div class="card-header">
+      </div>
+
+      <div class="card-body">
+        <div class="table-responsive">
+          <table id="tableAlat">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Alat</th>
+                <th>Jumlah</th>
+                <th>Tgl Pinjam</th>
+                <th>Tgl Kembali</th>
+                <th>Kondisi Akhir</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <?php if ($riwayat): ?>
+                <?php foreach ($riwayat as $r): ?>
+                  <tr>
+                    <td><?= $r->kode_peminjaman ?></td>
+                    <td><?= $r->nama_alat ?></td>
+                    <td><?= $r->jumlah ?></td>
+                    <td><?= $r->tanggal_pinjam ?></td>
+                    <td><?= $r->tanggal_kembali ?? '-' ?></td>
+                    <span class="status-badge ">
+                      <td><?= $r->kondisi_akhir ?></td>
+                    </span>
+
+                    <td>
+                      <?php if ($p->status == 'pending'): ?>
+                       <span class="badge status-badge pending">Pending</span>
+                     <?php elseif ($p->status == 'approved'): ?>
+                       <span class="badge status-badge completed">Disetujui</span>
+                     <?php else: ?>
+                    </td>
+                  </tr>
+                <?php endforeach; ?>
+              <?php else: ?>
+                <tr>
+                  <td colspan="6" align="center">Belum ada riwayat</td>
+                </tr>
+              <?php endif; ?>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+</main>
+
+<?php $this->load->view('admin/layout/footer'); ?>

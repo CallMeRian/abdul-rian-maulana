@@ -1,0 +1,151 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class Peminjaman_model extends CI_Model
+{
+  // public function getAll()
+  // {
+  //   $this->db->select('peminjaman.*, users.nama, alat.nama_alat');
+  //   $this->db->from('peminjaman');
+  //   $this->db->join('users', 'users.id = peminjaman.user_id');
+  //   $this->db->join('alat', 'alat.id = peminjaman.alat_id');
+  //   return $this->db->get()->result();
+  // }
+
+  public function total_peminjaman_hari_ini()
+  {
+    $today = date('Y-m-d');
+
+    return $this->db
+      ->where('DATE(tanggal_pinjam)', $today)
+      ->count_all_results($this->table);
+  }
+}
+
+  public function getAll()
+  {
+    $this->db->select('
+        peminjaman.*,
+        users.nama AS nama_peminjam,
+        alat.nama_alat,
+        alat.kode_alat
+    ');
+    $this->db->from('peminjaman');
+    $this->db->join('users', 'users.id = peminjaman.user_id');
+    $this->db->join('alat', 'alat.id = peminjaman.alat_id');
+    return $this->db->get()->result();
+  }
+
+  public function getRiwayatByUser($user_id)
+  {
+    return $this->db
+      ->select('
+      p.*,
+      a.nama_alat,
+      a.kode_alat,
+      IFNULL(SUM(d.nominal), 0) AS total_denda
+    ')
+      ->from('peminjaman p')
+      ->join('alat a', 'a.id = p.alat_id')
+      ->join('denda d', 'd.peminjaman_id = p.id', 'left')
+      ->where('p.user_id', $user_id)
+      ->group_by('p.id')
+      ->order_by('p.created_at', 'DESC')
+      ->get()
+      ->result();
+  }
+
+
+
+  public function getById($id)
+  {
+    $this->db->select('peminjaman.*, alat.stok, alat.id as alat_id');
+    $this->db->from('peminjaman');
+    $this->db->join('alat', 'alat.id = peminjaman.alat_id');
+    $this->db->where('peminjaman.id', $id);
+    return $this->db->get()->row();
+  }
+
+
+  // public function getByUser($user_id)
+  // {
+  //   return $this->db
+  //     ->where('user_id', $user_id)
+  //     ->order_by('tanggal_pinjam', 'DESC')
+  //     ->get('peminjaman')
+  //     ->result();
+  // }
+  public function getByUser($user_id)
+  {
+    return $this->db
+      ->select('
+      peminjaman.*,
+      users.nama AS nama_peminjam,
+      alat.nama_alat
+    ')
+      ->from('peminjaman')
+      ->join('users', 'users.id = peminjaman.user_id')
+      ->join('alat', 'alat.id = peminjaman.alat_id')
+      ->where('peminjaman.user_id', $user_id)
+      ->order_by('peminjaman.tanggal_pinjam', 'DESC')
+      ->get()
+      ->result();
+  }
+
+
+
+
+  public function insert($data)
+  {
+    return $this->db->insert('peminjaman', $data);
+  }
+
+  public function update($id, $data)
+  {
+    return $this->db
+      ->where('id', $id)
+      ->update('peminjaman', $data);
+  }
+
+  public function delete($id)
+  {
+    return $this->db->delete('peminjaman', ['id' => $id]);
+  }
+
+  // ===============================
+  // AMBIL DATA BERDASARKAN KODE
+  // ===============================
+  public function getByKode($kode)
+  {
+    $this->db->select('
+      peminjaman.*,
+      users.nama AS nama_peminjam,
+      alat.nama_alat,
+      alat.stok
+    ');
+    $this->db->from('peminjaman');
+    $this->db->join('users', 'users.id = peminjaman.user_id');
+    $this->db->join('alat', 'alat.id = peminjaman.alat_id');
+    $this->db->where('peminjaman.kode_peminjaman', $kode);
+    return $this->db->get()->row();
+  }
+
+  // ===============================
+  // KURANGI STOK ALAT
+  // ===============================
+  public function kurangiStok($alat_id, $jumlah)
+  {
+    return $this->db
+      ->set('stok', 'stok - ' . (int)$jumlah, FALSE)
+      ->where('id', $alat_id)
+      ->update('alat');
+  }
+
+  public function tambahStok($alat_id, $jumlah)
+  {
+    return $this->db
+      ->set('stok', 'stok + ' . (int)$jumlah, false)
+      ->where('id', $alat_id)
+      ->update('alat');
+  }
+}

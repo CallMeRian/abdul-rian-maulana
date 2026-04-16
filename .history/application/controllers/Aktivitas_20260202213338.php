@@ -1,0 +1,21 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class Aktivitas extends CI_Controller
+{
+  public function index()
+  {
+    $data = [
+      'title' => 'aktivitas ',
+      'active' => 'aktivitas'
+    ];
+    $this->load->view('admin/aktivitas/index', $data);
+  }
+
+  public function get_logs()
+  {
+    $filter = ['module' => $this->input->get('module'), 'level' => $this->input->get('level')];
+    $data = $this->Log_model->get_logs($filter);
+    echo json_encode($data);
+  }
+}

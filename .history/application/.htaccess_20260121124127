@@ -1,0 +1,2 @@
+<IfModule authz_core_module> RewriteEngine On RewriteBase / </IfModule>
+<IfModule !authz_core_module> Deny from all </IfModule>

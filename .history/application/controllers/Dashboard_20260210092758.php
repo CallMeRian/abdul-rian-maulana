@@ -1,0 +1,33 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class Dashboard extends CI_Controller
+{
+
+  public function __construct()
+  {
+    parent::__construct();
+
+    // cek login
+    if (!$this->session->userdata('login')) {
+      redirect('auth/login');
+    }
+  }
+
+
+  public function index()
+  {
+    $this->load->model('User_model');
+    $this->load->model('Peminjaman_model');
+    $this_load->model('Model_pengembalian');
+
+    $data = [
+      'title'                    => 'Dashboard Admin',
+      'active'                   => 'dashboard',
+      'total_user'               => $this->User_model->total_user(),
+      'peminjaman_hari_ini'      => $this->Peminjaman_model->total_peminjaman_hari_ini()
+    ];
+
+    $this->load->view('admin/dashboard/index', $data);
+  }
+}

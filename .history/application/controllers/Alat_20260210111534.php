@@ -1,0 +1,89 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class Alat extends CI_Controller
+{
+  public function __construct()
+  {
+    parent::__construct();
+    $this->load->model('Alat_model');
+    $this->load->model('Kategori_model');
+  }
+
+  public function index()
+  {
+    $this->load->model('Alat_model');
+    $data = [
+      'title' => 'Data Alat',
+      'active' => 'alat',
+      'alat' => $this->Alat_model->get_all(),
+      'total_alat' => $this->Alat_model->countAll(),
+      'alat_baik' => $this->Alat_model
+    ];
+    $this->load->view('admin/alat/index', $data);
+  }
+
+  public function create()
+  {
+    $data = [
+      'title' => 'Tambah Alat',
+      'active' => 'alat',
+      'kategori' => $this->Kategori_model->getAll()
+    ];
+    $this->load->view('admin/alat/create', $data);
+  }
+
+  public function store()
+
+  {
+    $kode_alat = $this->Alat_model->generate_kode_alat();
+
+    $data = [
+      'nama_alat' => $this->input->post('nama_alat'),
+      'kode_alat' => $kode_alat,
+      'kategori_id' => $this->input->post('kategori_id'),
+      'kondisi' => $this->input->post('kondisi'),
+      'lokasi' => $this->input->post('lokasi'),
+      'harga' => $this->input->post('harga'),
+      'stok' => $this->input->post('stok')
+    ];
+
+    $this->Alat_model->insert($data);
+    $this->session->set_flashdata('success', 'alat berhasil ditambahkan');
+
+    redirect('alat');
+  }
+
+  public function edit($id)
+  {
+    $data = [
+      'title' => 'Edit Alat',
+      'active' => 'alat',
+      'alat' => $this->Alat_model->get_by_id($id)
+    ];
+    $this->load->view('admin/alat/edit', $data);
+  }
+
+  public function update($id)
+  {
+    $data = [
+      'nama_alat' => $this->input->post('nama_alat'),
+      'kode_alat' => $this->input->post('kode_alat'),
+      'kondisi' => $this->input->post('kondisi'),
+      'lokasi' => $this->input->post('lokasi'),
+      'stok' => $this->input->post('stok')
+    ];
+
+    $this->Alat_model->update($id, $data);
+    $this->session->set_flashdata('success', 'Alat berhasil diedit');
+
+    redirect('alat');
+  }
+
+  public function delete($id)
+  {
+    $this->Alat_model->delete($id);
+    $this->session->set_flashdata('success', 'Alat berhasil dihapus');
+    redirect('alat');
+  }
+}

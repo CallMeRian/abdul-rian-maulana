@@ -1,0 +1,64 @@
+<?php $this->load->view('admin/layout/header'); ?>
+<?php $this->load->view('admin/layout/sidebar'); ?>
+
+<main class="main-content">
+  <?php $this->load->view('admin/layout/topbar'); ?>
+
+  <div class="content-area">
+
+
+
+
+    <!-- PAGE HEADER -->
+    <div class="page-header with-actions">
+      <div>
+        <h1>Cek Peminjaman</h1>
+        <p>Data Peminjaman Peminjam</p>
+      </div>
+    </div>
+
+    <!-- TABEL PEMINJAMAN USER -->
+    <div class="card table-card">
+      <div class="card-header ">
+        <div class="form-card">
+          <a href="<?= base_url('laporan/cetaklaporan') ?>"
+            target="_blank">
+            Cetak Laporan
+          </a>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Peminjam</th>
+                <th>Alat</th>
+                <th>Tgl Kembali</th>
+                <th>Status</th>
+              </tr>
+
+            </thead>
+            <tbody>
+              <?php $no = 1;
+              foreach ($pengembalian as $p): ?>
+                <tr>
+                  <td><?= $no++ ?></td>
+                  <td><?= $p->nama_user ?></td>
+                  <td><?= $p->nama_alat ?></td>
+                  <td><?= $p->tgl_kembali ?></td>
+                  <td><?= $p->status ?></td>
+                </tr>
+              <?php endforeach ?>
+            </tbody>
+          </table>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<?php $this->load->view('admin/layout/footer'); ?>

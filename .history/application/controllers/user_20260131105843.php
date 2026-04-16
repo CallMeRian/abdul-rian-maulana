@@ -1,0 +1,20 @@
+<?php
+defined('BASEPATH') or exit('No direct script access allowed');
+
+class User extends CI_Controller
+{
+  public function daftaralat()
+  {
+
+
+    $this->load->model('Alat_model');
+
+
+    $data = [
+      'title' => 'user ',
+      'active' => 'user',
+      'alat'   => $this->Alat_model->get_all()
+    ];
+    $this->load->view('admin/user/daftaralat', $data);
+  }
+}

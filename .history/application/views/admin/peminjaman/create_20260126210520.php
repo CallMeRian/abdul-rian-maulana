@@ -1,0 +1,49 @@
+<?php $this->load->view('admin/layout/header'); ?>
+<?php $this->load->view('admin/layout/sidebar'); ?>
+<!-- Main Content -->
+<main class="main-content">
+  <?php $this->load->view('admin/layout/topbar'); ?>
+
+  <!-- Content Area -->
+  <div class="content-area">
+    <!-- Page Header -->
+    <div class="page-header with-actions">
+      <div>
+        <h1>Mengelola Data Peminjaman</h1>
+        <p>Tambah peminjaman baru</p>
+      </div>
+    </div>
+    <!-- Filter dan Kontrol -->
+    <div class="form-card ">
+      <form method="post" action="<?= base_url('peminjaman/store') ?>">
+
+        <select name="user_id" required>
+          tets
+          <option value="">-- Peminjam --</option>
+          <?php foreach ($user as $u): ?>
+            <option value="<?= $u->id ?>"><?= $u->nama ?></option>
+          <?php endforeach ?>
+        </select>
+
+        <select name="alat_id" required>
+          <option value="">-- Alat --</option>
+          <?php foreach ($alat as $a): ?>
+            <option value="<?= $a->id ?>">
+              <?= $a->nama_alat ?> (stok: <?= $a->stok ?>)
+            </option>
+          <?php endforeach ?>
+        </select>
+
+        <input type="date" name="tanggal_pinjam" required>
+        <input type="date" name="tanggal_kembali" required>
+        <input type="number" name="jumlah" placeholder="Jumlah" required>
+
+        <button class="btn-primary">Ajukan</button>
+      </form>
+
+    </div>
+
+
+
+  </div>
+</main>

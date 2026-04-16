@@ -1,0 +1,32 @@
+<?php
+class Notification_model extends CI_Model
+{
+  public function insert($data)
+  {
+    return $this->db->insert('notifications', $data);
+  }
+
+  public function getByUser($user_id)
+  {
+    return $this->db
+      ->where('user_id', $user_id)
+      ->order_by('created_at', 'DESC')
+      ->get('notifications')
+      ->result();
+  }
+
+  public function countUnread($user_id)
+  {
+    return $this->db
+      ->where('user_id', $user_id)
+      ->where('is_read', 0)
+      ->count_all_results('notifications');
+  }
+
+  public function markAsRead($user_id)
+  {
+    $this->db
+      ->where('user_id', $user_id)
+      ->update('notifications', ['is_read' => 1]);
+  }
+}

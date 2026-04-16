@@ -1,0 +1,724 @@
+/* Reset dan gaya dasar */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+	font-family: "Poppins", sans-serif;
+}
+
+body {
+	background-image: url(/assets/img/users/b315527f272a1a00df44206a286308b7.jpg);
+	min-height: 100vh;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 20px;
+}
+
+.container {
+	width: 100%;
+	max-width: 1100px;
+	margin: 0 auto;
+}
+
+/* Struktur utama login */
+.login-wrapper {
+	display: flex;
+	background-color: white;
+	border-radius: 20px;
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+	overflow: hidden;
+	min-height: 600px;
+}
+
+/* Bagian kiri */
+.login-left {
+	flex: 1;
+	background: linear-gradient(to bottom right, #ffffff, #ffffff);
+	color: white;
+	padding: 40px;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.logo {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+	margin-bottom: 30px;
+}
+
+.logo i {
+	font-size: 2.5rem;
+	background: #1d2939;
+	padding: 15px;
+	border-radius: 50%;
+}
+
+.logo h1 {
+	font-size: 1.8rem;
+	font-weight: 700;
+}
+
+h1 {
+	font-size: 2.5em;
+	color: #1d2939;
+	margin: 0;
+}
+
+.illustration {
+	text-align: center;
+	margin: 50px 0;
+}
+
+.illustration img {
+	width: 80%;
+	max-width: 300px;
+}
+
+/* Bagian kanan */
+.login-right {
+	flex: 1;
+	padding: 40px;
+	display: flex;
+	align-items: center;
+}
+
+.login-form-container {
+	width: 100%;
+	max-width: 420px;
+	margin: 0 auto;
+}
+
+.form-header {
+	margin-bottom: 30px;
+}
+
+.form-header h2 {
+	color: #1d2939;
+	font-size: 1.8rem;
+	margin-bottom: 10px;
+}
+
+.form-header p {
+	color: #666;
+	font-size: 0.95rem;
+}
+
+/* Form styling */
+.login-form {
+	margin-bottom: 20px;
+}
+
+.form-group {
+	margin-bottom: 25px;
+}
+
+.form-group label {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	color: #444;
+	font-weight: 500;
+	margin-bottom: 8px;
+	font-size: 0.95rem;
+}
+
+.form-group label i {
+	color: #344054;
+}
+
+.form-group input {
+	width: 100%;
+	padding: 15px;
+	border: 2px solid #e1e1e1;
+	border-radius: 10px;
+	font-size: 1rem;
+	transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+	outline: none;
+	border-color: #a5b4fc;
+}
+
+.password-input {
+	position: relative;
+}
+
+.toggle-password {
+	position: absolute;
+	right: 15px;
+	top: 50%;
+	transform: translateY(-50%);
+	background: none;
+	border: none;
+	color: #777;
+	cursor: pointer;
+	font-size: 1.1rem;
+}
+
+.error-message {
+	color: #e74c3c;
+	font-size: 0.85rem;
+	margin-top: 5px;
+	min-height: 20px;
+}
+
+/* Opsi form */
+.form-options {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 25px;
+}
+
+.remember-me {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.remember-me input[type="checkbox"] {
+	width: 18px;
+	height: 18px;
+	accent-color: #007aff;
+}
+
+.remember-me label {
+	color: #555;
+	font-size: 0.9rem;
+	cursor: pointer;
+}
+
+.forgot-password {
+	color: #465fff;
+	text-decoration: none;
+	font-size: 0.9rem;
+	font-weight: 500;
+}
+
+.forgot-password:hover {
+	text-decoration: underline;
+}
+
+/* Tombol login */
+.login-btn {
+	width: 100%;
+	padding: 16px;
+	background: linear-gradient(to right, #465fff, #465fff);
+	color: white;
+	border: none;
+	border-radius: 10px;
+	font-size: 1.05rem;
+	font-weight: 600;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	transition: all 0.3s ease;
+	margin-bottom: 25px;
+}
+
+.loading-icon {
+	display: none;
+}
+
+/* Divider */
+.divider {
+	display: flex;
+	align-items: center;
+	margin-bottom: 25px;
+	color: #888;
+	font-size: 0.9rem;
+}
+
+.divider::before,
+.divider::after {
+	content: "";
+	flex: 1;
+	height: 1px;
+	background-color: #e1e1e1;
+}
+
+.divider span {
+	padding: 0 15px;
+}
+
+/* Login sosial */
+.social-login {
+	display: flex;
+	gap: 15px;
+	margin-bottom: 25px;
+}
+
+.social-btn {
+	flex: 1;
+	padding: 14px;
+	border-radius: 10px;
+	border: 2px solid #e1e1e1;
+	background: white;
+	font-weight: 500;
+	cursor: pointer;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 10px;
+	transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+	transform: translateY(-2px);
+}
+
+.google-btn:hover {
+	border-color: #dd4b39;
+	color: #dd4b39;
+}
+
+.facebook-btn:hover {
+	border-color: #3b5998;
+	color: #3b5998;
+}
+
+/* Link registrasi */
+.register-link {
+	text-align: center;
+	margin-bottom: 20px;
+}
+
+.register-link p {
+	color: #666;
+	font-size: 0.95rem;
+}
+
+.register-link a {
+	color: #007aff;
+	text-decoration: none;
+	font-weight: 600;
+}
+
+.register-link a:hover {
+	text-decoration: underline;
+}
+
+/* Footer form */
+.form-footer {
+	border-top: 1px solid #e1e1e1;
+	padding-top: 20px;
+}
+
+.form-footer p {
+	color: #888;
+	font-size: 0.85rem;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.form-footer a {
+	color: #007aff;
+	text-decoration: none;
+}
+
+.form-footer a:hover {
+	text-decoration: underline;
+}
+
+/* Notifikasi */
+.notification {
+	position: fixed;
+	bottom: 30px;
+	right: 30px;
+	background: #333;
+	color: white;
+	padding: 15px 20px;
+	border-radius: 10px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 15px;
+	max-width: 400px;
+	transform: translateY(100px);
+	opacity: 0;
+	transition: all 0.5s ease;
+	z-index: 1000;
+}
+
+.notification.show {
+	transform: translateY(0);
+	opacity: 1;
+}
+
+.close-notification {
+	background: none;
+	border: none;
+	color: white;
+	font-size: 1.5rem;
+	cursor: pointer;
+	line-height: 1;
+}
+
+/* Responsif */
+@media (max-width: 900px) {
+	.login-wrapper {
+		flex-direction: column;
+		max-width: 500px;
+	}
+
+	.login-left {
+		padding: 30px;
+	}
+
+	.illustration img {
+		max-width: 200px;
+	}
+
+	.social-login {
+		flex-direction: column;
+	}
+}
+
+@media (max-width: 480px) {
+	.login-left,
+	.login-right {
+		padding: 25px;
+	}
+
+	.form-options {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 15px;
+	}
+
+	.notification {
+		left: 20px;
+		right: 20px;
+		max-width: none;
+	}
+}
+
+/* Versi Mobile - Optimasi untuk perangkat bergerak */
+@media screen and (max-width: 768px) {
+	body {
+		padding: 10px;
+		background: linear-gradient(135deg, #d9dfea 0%, #c5cde0 100%);
+		min-height: 100vh;
+		display: flex;
+		align-items: flex-start;
+	}
+
+	.container {
+		padding: 0;
+		width: 100%;
+	}
+
+	.login-wrapper {
+		border-radius: 15px;
+		min-height: auto;
+		box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+	}
+
+	/* Bagian kiri - Disederhanakan untuk mobile */
+	.login-left {
+		padding: 20px 20px 10px 20px;
+		background: linear-gradient(to bottom, #ffffff, #f8f9ff);
+	}
+
+	.logo {
+		margin-bottom: 15px;
+		gap: 10px;
+	}
+
+	.logo i {
+		font-size: 1.8rem;
+		padding: 10px;
+	}
+
+	.logo h1 {
+		font-size: 1.4rem;
+	}
+
+	.illustration {
+		margin: 15px 0 5px 0;
+	}
+
+	.illustration img {
+		width: 60%;
+		max-width: 150px;
+	}
+
+	/* Bagian kanan */
+	.login-right {
+		padding: 20px;
+	}
+
+	.login-form-container {
+		max-width: 100%;
+	}
+
+	.form-header {
+		margin-bottom: 20px;
+	}
+
+	.form-header h2 {
+		font-size: 1.5rem;
+	}
+
+	.form-header p {
+		font-size: 0.85rem;
+	}
+
+	/* Form styling untuk mobile */
+	.form-group {
+		margin-bottom: 18px;
+	}
+
+	.form-group label {
+		font-size: 0.9rem;
+		margin-bottom: 5px;
+	}
+
+	.form-group input {
+		padding: 14px;
+		font-size: 16px; /* Mencegah zoom otomatis di iOS */
+		border-radius: 8px;
+		-webkit-appearance: none;
+	}
+
+	.password-input {
+		width: 100%;
+	}
+
+	.toggle-password {
+		right: 12px;
+		padding: 10px;
+	}
+
+	/* Opsi form untuk mobile */
+	.form-options {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 12px;
+		margin-bottom: 20px;
+	}
+
+	.remember-me {
+		width: 100%;
+	}
+
+	.remember-me input[type="checkbox"] {
+		width: 20px;
+		height: 20px;
+	}
+
+	.remember-me label {
+		font-size: 0.9rem;
+	}
+
+	.forgot-password {
+		align-self: flex-start;
+		font-size: 0.9rem;
+	}
+
+	/* Tombol login untuk mobile */
+	.login-btn {
+		padding: 15px;
+		font-size: 1rem;
+		border-radius: 8px;
+		margin-bottom: 20px;
+		min-height: 50px; /* Memudahkan tap */
+	}
+
+	/* Divider untuk mobile */
+	.divider {
+		margin-bottom: 20px;
+		font-size: 0.85rem;
+	}
+
+	.divider span {
+		padding: 0 10px;
+	}
+
+	/* Login sosial untuk mobile */
+	.social-login {
+		gap: 10px;
+		margin-bottom: 20px;
+	}
+
+	.social-btn {
+		padding: 12px;
+		font-size: 0.9rem;
+		border-radius: 8px;
+		min-height: 44px; /* Ukuran minimum untuk tap */
+	}
+
+	.social-btn i {
+		font-size: 1.1rem;
+	}
+
+	/* Link registrasi untuk mobile */
+	.register-link {
+		margin-bottom: 15px;
+	}
+
+	.register-link p {
+		font-size: 0.9rem;
+	}
+
+	.register-link a {
+		display: inline-block;
+		padding: 5px 0; /* Area tap lebih besar */
+	}
+
+	/* Footer form untuk mobile */
+	.form-footer {
+		padding-top: 15px;
+	}
+
+	.form-footer p {
+		font-size: 0.8rem;
+		flex-wrap: wrap;
+		gap: 5px;
+	}
+
+	.form-footer a {
+		display: inline-block;
+		padding: 3px 0;
+	}
+
+	/* Notifikasi untuk mobile */
+	.notification {
+		left: 15px;
+		right: 15px;
+		bottom: 20px;
+		padding: 12px 15px;
+		border-radius: 8px;
+		font-size: 0.9rem;
+		max-width: none;
+		width: auto;
+	}
+
+	.close-notification {
+		font-size: 1.3rem;
+		padding: 5px;
+	}
+
+	/* Touch optimization */
+	button,
+	.social-btn,
+	.forgot-password,
+	.register-link a,
+	.form-footer a {
+		touch-action: manipulation;
+		-webkit-tap-highlight-color: rgba(0, 122, 255, 0.1);
+	}
+
+	.social-btn:hover {
+		transform: none; /* Menonaktifkan hover di mobile */
+	}
+
+	.social-btn:active {
+		transform: scale(0.98);
+		background-color: #f5f5f5;
+	}
+}
+
+/* Ukuran layar sangat kecil (handphone kecil) */
+@media screen and (max-width: 380px) {
+	.login-left,
+	.login-right {
+		padding: 15px;
+	}
+
+	.logo h1 {
+		font-size: 1.2rem;
+	}
+
+	.logo i {
+		font-size: 1.5rem;
+		padding: 8px;
+	}
+
+	.form-header h2 {
+		font-size: 1.3rem;
+	}
+
+	.form-group input {
+		padding: 12px;
+		font-size: 15px;
+	}
+
+	.social-btn {
+		padding: 10px;
+		font-size: 0.85rem;
+	}
+
+	.social-btn i {
+		font-size: 1rem;
+	}
+
+	.register-link p {
+		font-size: 0.85rem;
+	}
+
+	.form-footer p {
+		font-size: 0.75rem;
+	}
+}
+
+/* Landscape mode untuk mobile */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+	body {
+		align-items: center;
+	}
+
+	.login-wrapper {
+		flex-direction: row;
+	}
+
+	.login-left {
+		display: none; /* Menyembunyikan bagian kiri di landscape untuk lebih fokus ke form */
+	}
+
+	.login-right {
+		flex: 1;
+		padding: 30px;
+	}
+
+	.notification {
+		bottom: 15px;
+	}
+}
+
+/* Optimalisasi untuk touch screen */
+@media (hover: none) and (pointer: coarse) {
+	/* Menghilangkan efek hover untuk perangkat touch */
+	.social-btn:hover,
+	.login-btn:hover,
+	.forgot-password:hover,
+	.register-link a:hover {
+		transform: none;
+		text-decoration: none;
+	}
+
+	/* Efek active untuk feedback touch */
+	.social-btn:active,
+	.login-btn:active,
+	.forgot-password:active,
+	.register-link a:active {
+		opacity: 0.7;
+		transition: opacity 0.1s;
+	}
+}
+
+/* Prevent zoom on input focus untuk iOS */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+	select,
+	textarea,
+	input {
+		font-size: 16px !important;
+	}
+}
