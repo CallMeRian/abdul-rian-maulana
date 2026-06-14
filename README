@@ -1,0 +1,33 @@
+# Library Management System - CodeIgniter 3
+
+A web-based library management system developed using PHP CodeIgniter 3 and MySQL.
+
+## Features
+
+* User authentication
+* Book management
+* Member management
+* Borrowing and return system
+* Admin dashboard
+* Database management
+
+## Technologies
+
+* PHP
+* CodeIgniter 3
+* MySQL
+* HTML
+* CSS
+* JavaScript
+* Bootstrap
+
+## Installation
+
+1. Clone this repository
+2. Configure database settings in CodeIgniter
+3. Import the database file
+4. Run the project on a local server
+
+## Developer
+
+CallMeRian
